@@ -270,3 +270,21 @@ body {
   background: linear-gradient(to bottom, #a855f7, #3b82f6);
 }
 body:has(dialog[open]) { overflow: hidden; } dialog, dialog * { cursor: auto; } dialog button { cursor: pointer; }
+
+.freshcart {
+  --background: #0f1f0f;
+  --foreground: #f0ead8;
+  --card: #172617;
+  --card-foreground: #f0ead8;
+  --primary: #e8822a;
+  --primary-foreground: #0f1f0f;
+  --secondary: #1e3420;
+  --secondary-foreground: #c8bf9e;
+  --muted: #1a2e1a;
+  --muted-foreground: #8a9e7a;
+  --accent: #e8822a;
+  --accent-foreground: #0f1f0f;
+  --border: #2a3d2a;
+  --ring: #e8822a;
+  --radius: 0.75rem;
+color:var(--foreground);background:var(--background);font-family:"Work Sans",sans-serif;}

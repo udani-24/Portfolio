@@ -1,3 +1,5 @@
+import { ShoppingBasket } from "lucide-react";
+import FreshCart from "./FreshCart";
 import { Fragment, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -178,27 +180,39 @@ const screens = [
   }
 ];
 
+const gallery = (files: number[], names: string[]) => files.map((file,i)=>({file:String(file), name:names[i]}));
 const projects = [
+  {title:"StyleSync AI", summary:"Personal styling · Web app", folder:"stylesync",
+    pages:gallery([61,62,63,64,59,66,68,60,65,67,69,70],["Home","Login","Sign up","Upload","Preferences","Outfits","Recommendations","Dashboard","Upload dialog","Wardrobe","Collection","Activity"])},
+  {title:"DormDash",summary:"Food and grocery delivery · Mobile",folder:"dormdash",
+    pages:gallery([19,16,17,18,20,21,22,23],["Home","Welcome","Login","Sign up","Restaurant","Cart","Order tracking","Profile"])},
+  {title:"AgriTech",summary:"Registration and verification · Web app",folder:"agritech",
+    pages:gallery([15,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31],["Verification portal","Login","Welcome","Role selection","Farmer","Land plot","Driver","Documents","Verify account","Organization","Individual roles","Organization roles","Vehicle","Economic center","Exporter","Reset password","Input manufacturer","Welcome","Login","Individual","Role selection","Farmer","Land plot","Driver","Vehicle","Organization","Role selection","Organization roles","Buyer","Economic center","Exporter","Input manufacturer"])},
+  {title:"AgriTech Mobile",summary:"Farm listings and orders · Mobile",folder:"farm",
+    pages:gallery([56,32,33,34,35,36,37,38,41,43,44,46,47,48,49,55,57,58,71],["Listings","Home","Farm details","Land details","Upload","Analysis","Results","Review","Registration","Location","Crop selection","Marketplace","Product","Order","Confirmation","Add product","Order management","Tracking","History"])},
   { title: "NOIR", summary: "Photography bookings · Web & mobile", folder: "noir", pages: screens },
-  { title: "Japolic", summary: "AI storage platform · Landing page", folder: "japolic", pages: [{file:"0",name:"Desktop website"}] },
-  { title: "Order Sets", summary: "Clinical administration · Web app", folder: "orders",
-    pages: ["Management list", "Create an order set", "Order set details", "Edit an order set"].map((name,i)=>({name,file:String(i)})) },
+  { title: "Japolic", summary: "AI storage platform · Web & mobile", folder: "storage", pages: [...gallery([0,1,2,3,4,5],["Landing page","Dashboard","Mobile landing","Mobile dashboard","Mobile volume","Add volume"]),{file:"original",name:"Landing page concept"}] },
 ];
 
 function ProjectCard({ project }: { project: typeof projects[number] }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const [opened,setOpened] = useState(false);
   const [index, setIndex] = useState(0);
   const { title, pages, folder, summary } = project;
-  const image = (i:number) => "/images/" + folder + "/" + pages[i].file + ".webp";
+  const image = (i:number) => pages[i].file === "original" ? "/images/japolic/0.webp" : "/images/" + folder + "/" + pages[i].file + ".webp";
   function move(step:number) {
     setIndex(i => (i + step + pages.length) % pages.length);
     dialog.current?.scrollTo(0,0);
   }
   return <>
     <button className="group rounded-2xl overflow-hidden text-left bg-[#12101c] border border-white/10 hover:border-purple-400 transition-colors"
-      onClick={()=>{setIndex(0);dialog.current?.showModal();dialog.current?.scrollTo(0,0)}}>
+      onClick={()=>{setOpened(true);setIndex(0);dialog.current?.showModal();dialog.current?.scrollTo(0,0)}}>
       <div className="aspect-[16/10] overflow-hidden">
-        <img loading="lazy" alt="" src={image(0)} className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"/>
+        {["farm","dormdash"].includes(folder) ?
+          <div className="flex h-full justify-center items-start gap-3 pt-4 bg-gradient-to-br from-[#373046] to-[#171320]">
+            {[1,0,2].map(i=><img key={i} loading="lazy" alt="" src={image(i)} className={`w-[26%] rounded-lg shadow-lg ${i ? "mt-5":""}`}/>)}
+          </div> :
+          <img loading="lazy" alt="" src={image(0)} className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"/>}
       </div>
       <div className="p-5">
         <div className="flex justify-between items-center font-bold text-xl">{title}<span aria-hidden="true">↗</span></div>
@@ -206,7 +220,7 @@ function ProjectCard({ project }: { project: typeof projects[number] }) {
         <p className="text-sm text-purple-300 mt-4">View {pages.length === 1 ? "design" : pages.length + " screens"}</p>
       </div>
     </button>
-    <dialog ref={dialog} aria-label={title} className="m-auto w-[94vw] max-w-6xl max-h-[90dvh] rounded-xl bg-[#15131e] text-white backdrop:bg-black/80 overscroll-contain"
+    <dialog onClose={()=>setOpened(false)} ref={dialog} aria-label={title} className="m-auto w-[94vw] max-w-6xl max-h-[90dvh] rounded-xl bg-[#15131e] text-white backdrop:bg-black/80 overscroll-contain"
       onKeyDown={e=>{if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1)}}>
       <div className="sticky top-0 flex flex-wrap items-center gap-2 p-3 bg-[#15131e]">
         <span className="mr-auto text-sm">{title} · {pages[index].name}</span>
@@ -217,7 +231,29 @@ function ProjectCard({ project }: { project: typeof projects[number] }) {
         </>}
         <button className="p-3" onClick={()=>dialog.current?.close()}>Close ×</button>
       </div>
-      <img key={index} src={image(index)} className="mx-auto" alt={pages[index].name}/>
+      <img key={index} src={opened ? image(index) : undefined} className="mx-auto max-h-none" style={{width:["farm","dormdash"].includes(folder) || (folder==="storage" && [2,3,4].includes(index)) ? "min(100%, 460px)" : "100%"}} alt={pages[index].name}/>
+    </dialog>
+  </>;
+}
+
+function FreshCartCard() {
+  const modal = useRef<HTMLDialogElement>(null);
+  const [active,setActive] = useState(false);
+  return <>
+    <button className="rounded-2xl overflow-hidden text-left bg-[#12101c] border border-white/10 hover:border-purple-400" onClick={()=>{setActive(true);modal.current?.showModal()}}>
+      <div className="aspect-[16/10] bg-[#0f1f0f] text-[#f0ead8] flex flex-col items-center justify-center">
+        <span className="text-[#e8822a] text-5xl"><ShoppingBasket size={52}/></span>
+        <span className="font-serif text-4xl mt-3 font-bold">FreshCart</span>
+      </div>
+      <div className="p-5"><div className="flex justify-between font-bold text-xl">FreshCart<span>↗</span></div>
+        <p className="text-sm text-[#bcb7ce] mt-2">Grocery price tracking · Mobile</p>
+        <p className="text-sm text-purple-300 mt-4">Try the prototype</p></div>
+    </button>
+    <dialog ref={modal} onClose={()=>setActive(false)} aria-label="FreshCart prototype" className="m-auto rounded-xl w-[95vw] max-w-md bg-[#15131e] text-white backdrop:bg-black/80">
+      <div className="flex items-center justify-between px-4">FreshCart · Demo<button className="p-3" onClick={()=>modal.current?.close()}>Close ×</button></div>
+      <div className="freshcart relative overflow-hidden h-[78dvh] transform-gpu">
+        <div className="overflow-y-auto h-full overscroll-contain">{active && <FreshCart/>}</div>
+      </div>
     </dialog>
   </>;
 }
@@ -226,7 +262,7 @@ function Projects() {
   return <section className="col-span-full">
     <h3 className="text-2xl font-bold mb-5">UI/UX Designs</h3>
     <div className="grid gap-6 md:grid-cols-3">
-      {projects.map(project=><ProjectCard key={project.folder} project={project}/>)}
+      {projects.map(project=><ProjectCard key={project.folder} project={project}/>)}<FreshCartCard/>
     </div>
   </section>;
 }
@@ -709,13 +745,16 @@ function DesignPattern({ pattern }: { pattern: string; gradient: string }) {
 }
 
 const DesignCard = ({ design }: { design: (typeof designs)[number] }) => {
+  const viewer = useRef<HTMLDialogElement>(null);
+  const [visible, setVisible] = useState(false);
+  const [zoom, setZoom] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState(false);
   const isPoster = design.category === "posters";
   const isSquareDesign =
     design.category === "flyers" || design.category === "wristbands";
 
-  return (
+  return (<>
     <motion.div
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
@@ -767,6 +806,13 @@ const DesignCard = ({ design }: { design: (typeof designs)[number] }) => {
         </div>
       </div>
 
+      {design.category === "flyers" && (
+        <button className="absolute inset-0 z-20 focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-purple-400"
+          aria-label={`View full size: ${design.title} — ${design.description}`}
+          onClick={() => { setVisible(true); setZoom(false); viewer.current?.showModal(); }}>
+          <span aria-hidden="true" className="absolute top-4 right-4 rounded-full bg-black/60 text-white px-3 py-1">↗</span>
+        </button>
+      )}
       <div className="p-6">
         <h3 className="text-lg font-semibold text-[#f1f0f5] mb-2 group-hover:text-[#a855f7] transition-colors duration-300">
           {design.title}
@@ -774,6 +820,23 @@ const DesignCard = ({ design }: { design: (typeof designs)[number] }) => {
         <p className="text-sm text-[#9996a8]">{design.description}</p>
       </div>
     </motion.div>
+    {design.category === "flyers" && (
+      <dialog onClose={()=>setVisible(false)} ref={viewer} aria-label={design.title}
+        className="m-auto bg-transparent text-white backdrop:bg-black/95 max-w-[98vw] max-h-[98dvh]"
+        onClick={event => {if(event.target === viewer.current) viewer.current.close()}}>
+        <div className="flex items-center gap-3 p-2 bg-[#12101c]">
+          <strong className="mr-auto truncate">{design.title}</strong>
+          <button className="p-2 whitespace-nowrap" onClick={()=>setZoom(!zoom)}>{zoom ? "Fit" : "Actual size"}</button>
+          <button className="p-2 whitespace-nowrap" onClick={()=>viewer.current?.close()}>Close ×</button>
+        </div>
+        <div key={String(zoom)} className="overflow-auto max-h-[82dvh] max-w-[96vw] overscroll-contain">
+          <img src={visible ? design.image : undefined} alt={design.description} onClick={()=>setZoom(!zoom)}
+            style={{cursor:zoom ? "zoom-out":"zoom-in"}}
+            className={zoom ? "max-w-none mx-auto" : "max-h-[82dvh] max-w-[96vw] mx-auto object-contain"}/>
+        </div>
+      </dialog>
+    )}
+    </>
   );
 };
 
