@@ -4,12 +4,265 @@ import { motion, AnimatePresence } from "framer-motion";
 const categories = [
   { id: "all", label: "All Work" },
   { id: "flyers", label: "Flyer Designs" },
+  { id: "serendib", label: "Serendib Jewellery" },
+  { id: "uiux", label: "UI/UX" },
   { id: "posters", label: "Poster Designs" },
   { id: "tshirts", label: "T-Shirt Designs" },
   { id: "wristbands", label: "Wrist Band Designs" },
 ];
 
+const jewellery = [
+  "411-75",
+  "411-81",
+  "411-86",
+  "411-96",
+  "411-129",
+  "411-322",
+  "411-334",
+  "411-356",
+  "4-132",
+  "7-76",
+  "9-107",
+  "9-130",
+  "46-3",
+  "49-32",
+  "55-66",
+  "80-95",
+  "82-104",
+  "82-117",
+  "82-122",
+  "97-185",
+  "108-20",
+  "108-29",
+  "108-6",
+  "115-38",
+  "115-43",
+  "115-47",
+  "119-56",
+  "121-81",
+  "121-90",
+  "129-3",
+  "129-4",
+  "129-41",
+  "129-5",
+  "136-2",
+  "163-2",
+  "165-2",
+  "225-15",
+  "225-2",
+  "225-28",
+  "227-29",
+  "227-34",
+  "227-39",
+  "233-12",
+  "233-2",
+  "233-35",
+  "233-48",
+  "233-60",
+  "233-7",
+  "292-214",
+  "292-219",
+  "321-3",
+  "321-5",
+  "347-13",
+  "347-2",
+  "347-25",
+  "347-33",
+  "347-46",
+  "347-57",
+  "353-102",
+  "353-69",
+  "353-81",
+  "353-89",
+  "373-11",
+  "373-2",
+  "373-22",
+  "373-34",
+  "373-49",
+  "373-60",
+  "373-73",
+  "373-86"
+].map((frame, index) => ({
+  id: 1000 + index,
+  title: "Serendib Jewellery",
+  category: "flyers",
+  description: index < 8 ? "Final design " + (index + 1) : "Campaign variation " + (index - 7),
+  image: "/images/serendib/" + frame + ".webp",
+  gradient: "from-teal-950 to-black",
+  pattern: "minimal",
+}));
+
+const screens = [
+  {
+    "node": "2-2",
+    "name": "Home and events",
+    "file": "01"
+  },
+  {
+    "node": "2-6",
+    "name": "Events listing",
+    "file": "02"
+  },
+  {
+    "node": "2-14",
+    "name": "Student login",
+    "file": "04"
+  },
+  {
+    "node": "2-18",
+    "name": "Student dashboard",
+    "file": "05"
+  },
+  {
+    "node": "2-22",
+    "name": "Packages and extras",
+    "file": "06"
+  },
+  {
+    "node": "2-26",
+    "name": "Basket",
+    "file": "07"
+  },
+  {
+    "node": "2-30",
+    "name": "Checkout and payment",
+    "file": "08"
+  },
+  {
+    "node": "2-34",
+    "name": "Booking confirmation",
+    "file": "09"
+  },
+  {
+    "node": "2-38",
+    "name": "Photo tracking",
+    "file": "10"
+  },
+  {
+    "node": "2-42",
+    "name": "Admin login",
+    "file": "11"
+  },
+  {
+    "node": "2-45",
+    "name": "Admin overview",
+    "file": "12"
+  },
+  {
+    "node": "2-49",
+    "name": "Event management",
+    "file": "13"
+  },
+  {
+    "node": "2-53",
+    "name": "Order management",
+    "file": "14"
+  },
+  {
+    "node": "2-57",
+    "name": "Packages and pricing",
+    "file": "15"
+  },
+  {
+    "node": "2-61",
+    "name": "Checkout details",
+    "file": "16"
+  },
+  {
+    "node": "2-65",
+    "name": "Create account",
+    "file": "17"
+  },
+  {
+    "node": "2-69",
+    "name": "Password reset request",
+    "file": "18"
+  },
+  {
+    "node": "2-73",
+    "name": "Verify and reset password",
+    "file": "19"
+  },
+  {
+    "node": "2-77",
+    "name": "Admin order detail",
+    "file": "20"
+  },
+  {
+    "node": "2-81",
+    "name": "Admin payments",
+    "file": "21"
+  },
+  {
+    "node": "2-85",
+    "name": "Update photo status",
+    "file": "22"
+  },
+  {
+    "node": "2-89",
+    "name": "Add or edit event",
+    "file": "23"
+  },
+  {
+    "node": "2-93",
+    "name": "Mobile events",
+    "file": "24"
+  },
+  {
+    "node": "2-96",
+    "name": "Mobile booking details",
+    "file": "25"
+  },
+  {
+    "node": "2-99",
+    "name": "Mobile basket",
+    "file": "26"
+  },
+  {
+    "node": "2-102",
+    "name": "Mobile checkout",
+    "file": "27"
+  },
+  {
+    "node": "2-105",
+    "name": "Mobile photo tracking",
+    "file": "28"
+  },
+  {
+    "node": "2-1103",
+    "name": "Pay remaining balance",
+    "file": "29"
+  }
+];
+
+function NoirViewer() {
+  const [index, select] = useState(0);
+  const [live, setLive] = useState(false);
+  const screen = screens[index];
+  return (
+    <article className="col-span-full rounded-2xl bg-[#12101c] p-4">
+      <div className="flex flex-wrap items-center gap-3 mb-4">
+        <h3 className="mr-auto font-bold text-xl">NOIR · Photography bookings</h3>
+        <select aria-label="NOIR screen" className="bg-[#1e1b2e] rounded-lg p-2 max-w-full cursor-pointer"
+          value={index} onChange={event => select(Number(event.target.value))}>
+          {screens.map(({name}, i) => <option key={name} value={i}>{i+1}. {name}</option>)}
+        </select>
+        <button className="rounded-lg bg-purple-700 px-4 py-2" onClick={() => setLive(!live)}>
+          {live ? "Screen preview" : "Interactive Figma view"}
+        </button>
+      </div>
+      <iframe key={screen.node + live} title={"NOIR — " + screen.name}
+        className="w-full rounded-xl bg-[#201f24] h-[72vh]" loading="lazy" allowFullScreen
+        src={live ? "https://embed.figma.com/design/jX1xv0GSnV4Drq1oPpWSQL/NOIR?embed-host=share&node-id=" + screen.node : undefined}
+        srcDoc={live ? undefined : `<style>body{margin:0}img{display:block;width:100%;max-width:${screen.name.startsWith("Mobile") ? 430 : 1200}px;margin:auto}</style><img alt="${screen.name}" src="/images/noir/${screen.file}.webp">`}
+      />
+    </article>
+  );
+}
+
+
 const designs = [
+  ...jewellery,
   // Flyers (34)
   {
     id: 1,
@@ -512,6 +765,7 @@ const DesignCard = ({ design }: { design: (typeof designs)[number] }) => {
 
         {design.image && !error && (
           <img
+            loading="lazy"
             src={design.image}
             alt={design.title}
             onLoad={() => setLoaded(true)}
@@ -559,6 +813,7 @@ export default function DesignShowcase() {
   const filteredDesigns =
     activeCategory === "all"
       ? designs
+      : activeCategory === "serendib" ? jewellery
       : designs.filter((d) => d.category === activeCategory);
 
   return (
@@ -582,7 +837,7 @@ export default function DesignShowcase() {
           </h2>
           <div className="w-16 h-1 bg-gradient-to-r from-[#a855f7] to-[#3b82f6] mx-auto rounded-full" />
           <p className="text-[#9996a8] mt-6 max-w-xl mx-auto">
-            A collection of my creative works spanning flyers, posters, apparel,
+            A collection of my creative works spanning UI/UX, flyers, posters, apparel,
             and event materials.
           </p>
         </motion.div>
@@ -618,6 +873,7 @@ export default function DesignShowcase() {
             transition={{ duration: 0.4 }}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
           >
+            {(activeCategory === "all" || activeCategory === "uiux") && <NoirViewer />}
             {filteredDesigns.map((design) => (
               <DesignCard key={design.id} design={design} />
             ))}
