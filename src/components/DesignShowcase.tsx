@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const categories = [
@@ -20,64 +20,35 @@ const jewellery = [
   "411-322",
   "411-334",
   "411-356",
-  "4-132",
-  "7-76",
-  "9-107",
-  "9-130",
-  "46-3",
-  "49-32",
-  "55-66",
+  "292-214",
+  "292-219",
+  "347-2",
+  "347-13",
+  "347-25",
+  "353-69",
+  "353-81",
+  "373-2",
+  "373-11",
+  "373-22",
+  "373-34",
   "80-95",
-  "82-104",
-  "82-117",
-  "82-122",
   "97-185",
-  "108-20",
-  "108-29",
-  "108-6",
-  "115-38",
-  "115-43",
   "115-47",
-  "119-56",
-  "121-81",
   "121-90",
-  "129-3",
   "129-4",
   "129-41",
-  "129-5",
-  "136-2",
-  "163-2",
-  "165-2",
   "225-15",
   "225-2",
   "225-28",
-  "227-29",
-  "227-34",
-  "227-39",
-  "233-12",
   "233-2",
-  "233-35",
-  "233-48",
   "233-60",
-  "233-7",
-  "292-214",
-  "292-219",
   "321-3",
   "321-5",
-  "347-13",
-  "347-2",
-  "347-25",
   "347-33",
   "347-46",
   "347-57",
-  "353-102",
-  "353-69",
-  "353-81",
   "353-89",
-  "373-11",
-  "373-2",
-  "373-22",
-  "373-34",
+  "353-102",
   "373-49",
   "373-60",
   "373-73",
@@ -86,7 +57,7 @@ const jewellery = [
   id: 1000 + index,
   title: "Serendib Jewellery",
   category: "flyers",
-  description: index < 8 ? "Final design " + (index + 1) : "Campaign variation " + (index - 7),
+  description: "Campaign artwork " + (index + 1),
   image: "/images/serendib/" + frame + ".webp",
   gradient: "from-teal-950 to-black",
   pattern: "minimal",
@@ -94,172 +65,171 @@ const jewellery = [
 
 const screens = [
   {
-    "node": "2-2",
     "name": "Home and events",
     "file": "01"
   },
   {
-    "node": "2-6",
     "name": "Events listing",
     "file": "02"
   },
   {
-    "node": "2-14",
     "name": "Student login",
     "file": "04"
   },
   {
-    "node": "2-18",
     "name": "Student dashboard",
     "file": "05"
   },
   {
-    "node": "2-22",
     "name": "Packages and extras",
     "file": "06"
   },
   {
-    "node": "2-26",
     "name": "Basket",
     "file": "07"
   },
   {
-    "node": "2-30",
     "name": "Checkout and payment",
     "file": "08"
   },
   {
-    "node": "2-34",
     "name": "Booking confirmation",
     "file": "09"
   },
   {
-    "node": "2-38",
     "name": "Photo tracking",
     "file": "10"
   },
   {
-    "node": "2-42",
     "name": "Admin login",
     "file": "11"
   },
   {
-    "node": "2-45",
     "name": "Admin overview",
     "file": "12"
   },
   {
-    "node": "2-49",
     "name": "Event management",
     "file": "13"
   },
   {
-    "node": "2-53",
     "name": "Order management",
     "file": "14"
   },
   {
-    "node": "2-57",
     "name": "Packages and pricing",
     "file": "15"
   },
   {
-    "node": "2-61",
     "name": "Checkout details",
     "file": "16"
   },
   {
-    "node": "2-65",
     "name": "Create account",
     "file": "17"
   },
   {
-    "node": "2-69",
     "name": "Password reset request",
     "file": "18"
   },
   {
-    "node": "2-73",
     "name": "Verify and reset password",
     "file": "19"
   },
   {
-    "node": "2-77",
     "name": "Admin order detail",
     "file": "20"
   },
   {
-    "node": "2-81",
     "name": "Admin payments",
     "file": "21"
   },
   {
-    "node": "2-85",
     "name": "Update photo status",
     "file": "22"
   },
   {
-    "node": "2-89",
     "name": "Add or edit event",
     "file": "23"
   },
   {
-    "node": "2-93",
     "name": "Mobile events",
     "file": "24"
   },
   {
-    "node": "2-96",
     "name": "Mobile booking details",
     "file": "25"
   },
   {
-    "node": "2-99",
     "name": "Mobile basket",
     "file": "26"
   },
   {
-    "node": "2-102",
     "name": "Mobile checkout",
     "file": "27"
   },
   {
-    "node": "2-105",
     "name": "Mobile photo tracking",
     "file": "28"
   },
   {
-    "node": "2-1103",
     "name": "Pay remaining balance",
     "file": "29"
   }
 ];
 
-function NoirViewer() {
-  const [index, select] = useState(0);
-  const [live, setLive] = useState(false);
-  const screen = screens[index];
-  return (
-    <article className="col-span-full rounded-2xl bg-[#12101c] p-4">
-      <div className="flex flex-wrap items-center gap-3 mb-4">
-        <h3 className="mr-auto font-bold text-xl">NOIR · Photography bookings</h3>
-        <select aria-label="NOIR screen" className="bg-[#1e1b2e] rounded-lg p-2 max-w-full cursor-pointer"
-          value={index} onChange={event => select(Number(event.target.value))}>
-          {screens.map(({name}, i) => <option key={name} value={i}>{i+1}. {name}</option>)}
-        </select>
-        <button className="rounded-lg bg-purple-700 px-4 py-2" onClick={() => setLive(!live)}>
-          {live ? "Screen preview" : "Interactive Figma view"}
-        </button>
+const projects = [
+  { title: "NOIR", summary: "Photography bookings · Web & mobile", folder: "noir", pages: screens },
+  { title: "Japolic", summary: "AI storage platform · Landing page", folder: "japolic", pages: [{file:"0",name:"Desktop website"}] },
+  { title: "Order Sets", summary: "Clinical administration · Web app", folder: "orders",
+    pages: ["Management list", "Create an order set", "Order set details", "Edit an order set"].map((name,i)=>({name,file:String(i)})) },
+];
+
+function ProjectCard({ project }: { project: typeof projects[number] }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [index, setIndex] = useState(0);
+  const { title, pages, folder, summary } = project;
+  const image = (i:number) => "/images/" + folder + "/" + pages[i].file + ".webp";
+  function move(step:number) {
+    setIndex(i => (i + step + pages.length) % pages.length);
+    dialog.current?.scrollTo(0,0);
+  }
+  return <>
+    <button className="group rounded-2xl overflow-hidden text-left bg-[#12101c] border border-white/10 hover:border-purple-400 transition-colors"
+      onClick={()=>{setIndex(0);dialog.current?.showModal();dialog.current?.scrollTo(0,0)}}>
+      <div className="aspect-[16/10] overflow-hidden">
+        <img loading="lazy" alt="" src={image(0)} className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"/>
       </div>
-      <iframe key={screen.node + live} title={"NOIR — " + screen.name}
-        className="w-full rounded-xl bg-[#201f24] h-[72vh]" loading="lazy" allowFullScreen
-        src={live ? "https://embed.figma.com/design/jX1xv0GSnV4Drq1oPpWSQL/NOIR?embed-host=share&node-id=" + screen.node : undefined}
-        srcDoc={live ? undefined : `<style>body{margin:0}img{display:block;width:100%;max-width:${screen.name.startsWith("Mobile") ? 430 : 1200}px;margin:auto}</style><img alt="${screen.name}" src="/images/noir/${screen.file}.webp">`}
-      />
-    </article>
-  );
+      <div className="p-5">
+        <div className="flex justify-between items-center font-bold text-xl">{title}<span aria-hidden="true">↗</span></div>
+        <p className="text-sm text-[#bcb7ce] mt-2">{summary}</p>
+        <p className="text-sm text-purple-300 mt-4">View {pages.length === 1 ? "design" : pages.length + " screens"}</p>
+      </div>
+    </button>
+    <dialog ref={dialog} aria-label={title} className="m-auto w-[94vw] max-w-6xl max-h-[90dvh] rounded-xl bg-[#15131e] text-white backdrop:bg-black/80 overscroll-contain"
+      onKeyDown={e=>{if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1)}}>
+      <div className="sticky top-0 flex flex-wrap items-center gap-2 p-3 bg-[#15131e]">
+        <span className="mr-auto text-sm">{title} · {pages[index].name}</span>
+        {pages.length>1 && <>
+          <button className="p-3" aria-label="Previous screen" onClick={()=>move(-1)}>←</button>
+          <span aria-live="polite">{index+1} / {pages.length}</span>
+          <button className="p-3" aria-label="Next screen" onClick={()=>move(1)}>→</button>
+        </>}
+        <button className="p-3" onClick={()=>dialog.current?.close()}>Close ×</button>
+      </div>
+      <img key={index} src={image(index)} className="mx-auto" alt={pages[index].name}/>
+    </dialog>
+  </>;
 }
 
+function Projects() {
+  return <section className="col-span-full">
+    <h3 className="text-2xl font-bold mb-5">UI/UX Designs</h3>
+    <div className="grid gap-6 md:grid-cols-3">
+      {projects.map(project=><ProjectCard key={project.folder} project={project}/>)}
+    </div>
+  </section>;
+}
 
 const designs = [
   ...jewellery,
@@ -873,9 +843,13 @@ export default function DesignShowcase() {
             transition={{ duration: 0.4 }}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
           >
-            {(activeCategory === "all" || activeCategory === "uiux") && <NoirViewer />}
-            {filteredDesigns.map((design) => (
-              <DesignCard key={design.id} design={design} />
+            {(activeCategory === "all" || activeCategory === "uiux") && <Projects />}
+            {filteredDesigns.map((design, i) => (
+              <Fragment key={design.id}>
+                {activeCategory === "all" && filteredDesigns[i-1]?.category !== design.category &&
+                  <h3 className="col-span-full mt-8 text-2xl font-bold">{categories.find(cat => cat.id === design.category)?.label}</h3>}
+                <DesignCard design={design} />
+              </Fragment>
             ))}
           </motion.div>
         </AnimatePresence>

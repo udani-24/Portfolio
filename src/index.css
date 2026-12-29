@@ -269,3 +269,4 @@ body {
 .timeline-line {
   background: linear-gradient(to bottom, #a855f7, #3b82f6);
 }
+body:has(dialog[open]) { overflow: hidden; } dialog, dialog * { cursor: auto; } dialog button { cursor: pointer; }
