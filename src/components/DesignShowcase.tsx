@@ -1,5 +1,3 @@
-import { ShoppingBasket } from "lucide-react";
-import FreshCart from "./FreshCart";
 import { Fragment, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -182,16 +180,15 @@ const screens = [
 
 const gallery = (files: number[], names: string[]) => files.map((file,i)=>({file:String(file), name:names[i]}));
 const projects = [
-  {title:"StyleSync AI", summary:"Personal styling · Web app", folder:"stylesync",
+  {title:"Crave", summary:"Food delivery · Mobile", folder:"crave",
+    figma:"b9zMiptq9MvOBtyJIV8tdY/Untitled?node-id=0-1",
+    pages:gallery([0,1,2,3,4,5],["Home","Splash screen","Login","Restaurant","Checkout","Order tracking"])},
+  {title:"StyleSync AI", summary:"Personal styling · Web app", folder: "stylesync", figma: "YxXNSRcWWD0HW5q1S6GA26/Caffeinated---StyleSync-AI?node-id=1-2",
     pages:gallery([61,62,63,64,59,66,68,60,65,67,69,70],["Home","Login","Sign up","Upload","Preferences","Outfits","Recommendations","Dashboard","Upload dialog","Wardrobe","Collection","Activity"])},
-  {title:"DormDash",summary:"Food and grocery delivery · Mobile",folder:"dormdash",
+  {title:"DormDash",summary:"Food and grocery delivery · Mobile",folder: "dormdash", figma: "sjZa8K3Y7btZztyZM3jf2o/244225P?node-id=0-1",
     pages:gallery([19,16,17,18,20,21,22,23],["Home","Welcome","Login","Sign up","Restaurant","Cart","Order tracking","Profile"])},
-  {title:"AgriTech",summary:"Registration and verification · Web app",folder:"agritech",
-    pages:gallery([15,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31],["Verification portal","Login","Welcome","Role selection","Farmer","Land plot","Driver","Documents","Verify account","Organization","Individual roles","Organization roles","Vehicle","Economic center","Exporter","Reset password","Input manufacturer","Welcome","Login","Individual","Role selection","Farmer","Land plot","Driver","Vehicle","Organization","Role selection","Organization roles","Buyer","Economic center","Exporter","Input manufacturer"])},
-  {title:"AgriTech Mobile",summary:"Farm listings and orders · Mobile",folder:"farm",
-    pages:gallery([56,32,33,34,35,36,37,38,41,43,44,46,47,48,49,55,57,58,71],["Listings","Home","Farm details","Land details","Upload","Analysis","Results","Review","Registration","Location","Crop selection","Marketplace","Product","Order","Confirmation","Add product","Order management","Tracking","History"])},
-  { title: "NOIR", summary: "Photography bookings · Web & mobile", folder: "noir", pages: screens },
-  { title: "Japolic", summary: "AI storage platform · Web & mobile", folder: "storage", pages: [...gallery([0,1,2,3,4,5],["Landing page","Dashboard","Mobile landing","Mobile dashboard","Mobile volume","Add volume"]),{file:"original",name:"Landing page concept"}] },
+  { title: "NOIR", summary: "Photography bookings · Web & mobile", folder: "noir", figma: "jX1xv0GSnV4Drq1oPpWSQL/Untitled?node-id=0-1", pages: screens },
+  { title: "Japolic", summary: "AI storage platform · Web & mobile", folder: "storage", figma: "sxpOWEqGnKh4eAH7alBG2Y/Design-1?node-id=0-1", pages: [...gallery([0,1,2,3,4,5],["Landing page","Dashboard","Mobile landing","Mobile dashboard","Mobile volume","Add volume"]),{file:"original",name:"Landing page concept"}] },
 ];
 
 function ProjectCard({ project }: { project: typeof projects[number] }) {
@@ -208,7 +205,7 @@ function ProjectCard({ project }: { project: typeof projects[number] }) {
     <button className="group rounded-2xl overflow-hidden text-left bg-[#12101c] border border-white/10 hover:border-purple-400 transition-colors"
       onClick={()=>{setOpened(true);setIndex(0);dialog.current?.showModal();dialog.current?.scrollTo(0,0)}}>
       <div className="aspect-[16/10] overflow-hidden">
-        {["farm","dormdash"].includes(folder) ?
+        {["crave","dormdash"].includes(folder) ?
           <div className="flex h-full justify-center items-start gap-3 pt-4 bg-gradient-to-br from-[#373046] to-[#171320]">
             {[1,0,2].map(i=><img key={i} loading="lazy" alt="" src={image(i)} className={`w-[26%] rounded-lg shadow-lg ${i ? "mt-5":""}`}/>)}
           </div> :
@@ -224,6 +221,12 @@ function ProjectCard({ project }: { project: typeof projects[number] }) {
       onKeyDown={e=>{if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1)}}>
       <div className="sticky top-0 flex flex-wrap items-center gap-2 p-3 bg-[#15131e]">
         <span className="mr-auto text-sm">{title} · {pages[index].name}</span>
+        <a className="cursor-pointer rounded-lg bg-purple-700 hover:bg-purple-600 px-4 py-2 text-sm font-semibold whitespace-nowrap"
+          href={"https://www.figma.com/design/" + (pages[index].file === "original"
+            ? "hz7Ugvwjl4x7xhMCcxX9Ip/Untitled?node-id=0-1" : project.figma)}
+          target="_blank" rel="noopener noreferrer" aria-label={`View ${title} in Figma (opens in a new tab)`}>
+          View in Figma ↗
+        </a>
         {pages.length>1 && <>
           <button className="p-3" aria-label="Previous screen" onClick={()=>move(-1)}>←</button>
           <span aria-live="polite">{index+1} / {pages.length}</span>
@@ -231,29 +234,7 @@ function ProjectCard({ project }: { project: typeof projects[number] }) {
         </>}
         <button className="p-3" onClick={()=>dialog.current?.close()}>Close ×</button>
       </div>
-      <img key={index} src={opened ? image(index) : undefined} className="mx-auto max-h-none" style={{width:["farm","dormdash"].includes(folder) || (folder==="storage" && [2,3,4].includes(index)) ? "min(100%, 460px)" : "100%"}} alt={pages[index].name}/>
-    </dialog>
-  </>;
-}
-
-function FreshCartCard() {
-  const modal = useRef<HTMLDialogElement>(null);
-  const [active,setActive] = useState(false);
-  return <>
-    <button className="rounded-2xl overflow-hidden text-left bg-[#12101c] border border-white/10 hover:border-purple-400" onClick={()=>{setActive(true);modal.current?.showModal()}}>
-      <div className="aspect-[16/10] bg-[#0f1f0f] text-[#f0ead8] flex flex-col items-center justify-center">
-        <span className="text-[#e8822a] text-5xl"><ShoppingBasket size={52}/></span>
-        <span className="font-serif text-4xl mt-3 font-bold">FreshCart</span>
-      </div>
-      <div className="p-5"><div className="flex justify-between font-bold text-xl">FreshCart<span>↗</span></div>
-        <p className="text-sm text-[#bcb7ce] mt-2">Grocery price tracking · Mobile</p>
-        <p className="text-sm text-purple-300 mt-4">Try the prototype</p></div>
-    </button>
-    <dialog ref={modal} onClose={()=>setActive(false)} aria-label="FreshCart prototype" className="m-auto rounded-xl w-[95vw] max-w-md bg-[#15131e] text-white backdrop:bg-black/80">
-      <div className="flex items-center justify-between px-4">FreshCart · Demo<button className="p-3" onClick={()=>modal.current?.close()}>Close ×</button></div>
-      <div className="freshcart relative overflow-hidden h-[78dvh] transform-gpu">
-        <div className="overflow-y-auto h-full overscroll-contain">{active && <FreshCart/>}</div>
-      </div>
+      <img key={index} src={opened ? image(index) : undefined} className="mx-auto max-h-none" style={{width:["crave","dormdash"].includes(folder) || (folder==="storage" && [2,3,4].includes(index)) ? "min(100%, 460px)" : "100%"}} alt={pages[index].name}/>
     </dialog>
   </>;
 }
@@ -262,7 +243,7 @@ function Projects() {
   return <section className="col-span-full">
     <h3 className="text-2xl font-bold mb-5">UI/UX Designs</h3>
     <div className="grid gap-6 md:grid-cols-3">
-      {projects.map(project=><ProjectCard key={project.folder} project={project}/>)}<FreshCartCard/>
+      {projects.map(project=><ProjectCard key={project.folder} project={project}/>)}
     </div>
   </section>;
 }
