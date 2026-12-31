@@ -187,7 +187,7 @@ const projects = [
     pages:gallery([61,62,63,64,59,66,68,60,65,67,69,70],["Home","Login","Sign up","Upload","Preferences","Outfits","Recommendations","Dashboard","Upload dialog","Wardrobe","Collection","Activity"])},
   {title:"DormDash",summary:"Food and grocery delivery · Mobile",folder: "dormdash", figma: "sjZa8K3Y7btZztyZM3jf2o/244225P?node-id=0-1",
     pages:gallery([19,16,17,18,20,21,22,23],["Home","Welcome","Login","Sign up","Restaurant","Cart","Order tracking","Profile"])},
-  { title: "NOIR", summary: "Photography bookings · Web & mobile", folder: "noir", figma: "jX1xv0GSnV4Drq1oPpWSQL/Untitled?node-id=0-1", pages: screens },
+  { title: "Peer Pose", summary: "Photography bookings · Web & mobile", folder: "noir", figma: "jX1xv0GSnV4Drq1oPpWSQL/Untitled?node-id=0-1", pages: screens },
   { title: "Japolic", summary: "AI storage platform · Web & mobile", folder: "storage", figma: "sxpOWEqGnKh4eAH7alBG2Y/Design-1?node-id=0-1", pages: [...gallery([0,1,2,3,4,5],["Landing page","Dashboard","Mobile landing","Mobile dashboard","Mobile volume","Add volume"]),{file:"original",name:"Landing page concept"}] },
 ];
 
